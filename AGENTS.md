@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## DeskHop architecture
+- Use TanStack file routes and a shared React context for the browser-only prototype; no server data services because the course specification requires LocalStorage.
+- Keep venue data, booking validation/allocation, and persistence in client-safe src/lib modules; share pure booking rules between UI and tests to prevent divergent checks.
+- Use semantic navy/gold/ivory tokens and bilingual dictionaries; unknown venue facts stay unknown and illustrations never stand in for real venue photographs.

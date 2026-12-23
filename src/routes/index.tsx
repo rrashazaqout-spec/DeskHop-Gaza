@@ -1,23 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { useState } from 'react';
+import { ArrowRight, Search, MapPin, ArrowUpRight, ShieldCheck, Sparkles, LocateFixed, Laptop, Heart, CalendarCheck2, Check } from 'lucide-react';
+import { useDeskHop } from '@/lib/deskhop-store';
+import { regions, regionName, type Region } from '@/lib/deskhop-data';
+import { pageHead } from '@/lib/deskhop-i18n';
+import { VenueCard, Choice } from '@/components/deskhop/shared';
+import { WorkspaceArt } from '@/components/deskhop/workspace-art';
+export const Route = createFileRoute('/')({ head: () => pageHead('Find your space'), component: Home });
+function Home() {
+  const { t, lang, venues } = useDeskHop(); const navigate = useNavigate(); const [q, setQ] = useState(''); const [region, setRegion] = useState('all');
+  return <main><section className="home-hero"><div className="container hero-grid"><div className="hero-copy"><div className="eyebrow"><span className="tiny-line"/>{t('eyebrow')}</div><h1>{t('hero1')}<br/><span>{t('hero2')}</span></h1><p className="hero-description">{t('heroText')}</p><div className="hero-buttons"><Link to="/explore" className="btn primary large">{t('exploreCta')}<ArrowRight size={18}/></Link><Link to="/how-it-works" className="btn ghost large">{t('howCta')}<ArrowUpRight size={17}/></Link></div><div className="hero-trust"><div className="trust-icon"><ShieldCheck size={20}/></div><div><strong>{t('local')}</strong><span>{t('honest')}</span></div></div></div><div className="hero-visual"><div className="art-window"><WorkspaceArt hero variant={0}/><div className="hero-art-caption">{t('illustrative')}</div></div><div className="hero-floating"><span className="floating-icon"><Laptop size={20}/></span><div><strong>{lang === 'ar' ? 'مساحة للتركيز والنمو' : 'Room to focus. Space to grow.'}</strong><span><span className="live-dot"/>{lang === 'ar' ? 'ابدأ يومك بطريقتك' : 'Start your day, your way'}</span></div></div><span className="hero-decoration">✦</span></div></div><div className="container search-container"><form className="home-search" onSubmit={e => { e.preventDefault(); void navigate({ to: '/explore', search: { ...(q ? { q } : {}), ...(region !== 'all' ? { region } : {}) } }); }}><label className="search-query"><span>{t('searchLabel')}</span><div><Search size={19}/><input value={q} onChange={e => setQ(e.target.value)} aria-label={t('searchLabel')} placeholder={t('searchPlaceholder')}/></div></label><div className="search-region"><MapPin size={20}/><Choice label={t('region')} value={region} onChange={setRegion} options={[{ value: 'all', label: t('allRegions') }, ...Object.entries(regions).map(([key, value]) => ({ value: key, label: value[lang] }))]}/></div><button className="btn primary search-submit" type="submit"><Search size={17}/>{t('search')}</button></form><div className="search-note"><Check size={13}/>{t('demoOnly')}<span>·</span>{t('honest')}</div></div></section>
+  <section className="section container featured-section"><div className="section-heading"><div><div className="eyebrow">{t('featuredEyebrow')}</div><h2>{t('featured')}</h2><p>{t('featuredText')}</p></div><Link className="text-link" to="/explore">{t('viewAll')}<ArrowRight size={17}/></Link></div><div className="venue-grid">{venues.slice(0, 3).map((venue, i) => <VenueCard key={venue.id} venue={venue} index={i}/>)}</div></section>
+  <section className="regions-section"><div className="container"><div className="section-heading"><div><div className="eyebrow">{t('regionsEyebrow')}</div><h2>{t('regionsTitle')}</h2><p>{t('regionsText')}</p></div></div><div className="region-grid">{(Object.keys(regions) as Region[]).map((r, i) => <Link className={`region-tile region-${i}`} to="/explore" search={{ region: r }} key={r}><div className="region-line-art"><MapPin strokeWidth={.75}/><span className="region-arc"/><span className="region-arch"/><span className="region-building"/></div><div className="region-tile-bottom"><div><h3>{regionName(r, lang)}</h3><span>{venues.filter(v => v.region === r).length} {t('spaces')}</span></div><ArrowUpRight size={20}/></div></Link>)}</div></div></section>
+  <section className="section container"><div className="section-heading centered"><div className="eyebrow">{t('how')}</div><h2>{t('howTitle')}</h2></div><div className="steps-grid">{[{ Icon: Search, title: 'step1', copy: 'step1Text' }, { Icon: Heart, title: 'step2', copy: 'step2Text' }, { Icon: CalendarCheck2, title: 'step3', copy: 'step3Text' }].map(({ Icon, title, copy }, i) => <div className="step" key={title}><div className="step-icon"><Icon size={25}/><span>0{i + 1}</span></div><h3>{t(title as 'step1')}</h3><p>{t(copy as 'step1Text')}</p></div>)}</div></section>
+  <section className="benefits-section container"><div><div className="eyebrow">DESKHOP, BY YOUR SIDE</div><h2>{t('benefitsTitle')}</h2></div><div className="benefits-list">{[{ Icon: LocateFixed, title: 'benefit1', copy: 'benefit1Text' }, { Icon: ShieldCheck, title: 'benefit2', copy: 'benefit2Text' }, { Icon: Laptop, title: 'benefit3', copy: 'benefit3Text' }].map(({ Icon, title, copy }) => <div key={title}><Icon size={24}/><h3>{t(title as 'benefit1')}</h3><p>{t(copy as 'benefit1Text')}</p></div>)}</div></section><section className="cta-section container"><Sparkles className="cta-spark" size={44}/><h2>{t('ctaTitle')}</h2><p>{t('ctaText')}</p><Link className="btn gold large" to="/explore">{t('exploreCta')}<ArrowRight size={18}/></Link></section></main>;
 }
