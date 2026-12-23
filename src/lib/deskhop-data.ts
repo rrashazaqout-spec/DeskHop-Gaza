@@ -37,5 +37,5 @@ export function canBook(v: Venue): boolean {
   return v.verified && v.capacity !== null && v.capacity > 0 && v.open !== null && v.close !== null && v.close > v.open && Object.values(v.prices).some(p => typeof p === 'number' && p > 0);
 }
 export function enforceBranch(v: Venue): Venue {
-  return v.id === 'z2h-nuseirat' ? { ...v, verified: true, capacity: 10, open: 9, close: 17, laptop: 'own', prices: { phone: 3, laptop: 4 }, facilities: ['wifi', 'power', 'study'] } : v;
+  return v.id === 'z2h-nuseirat' ? { ...v, verified: true, capacity: v.capacity ?? 10, open: v.open ?? 9, close: v.close ?? 17, laptop: 'own', prices: { phone: 3, laptop: 4 }, facilities: ['wifi', 'power', 'study'] } : v;
 }

@@ -10,7 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as BookIdRouteImport } from './routes/book.$id'
+import { Route as BookingIdRouteImport } from './routes/booking.$id'
 import { Route as SpacesIdRouteImport } from './routes/spaces.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +26,49 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExploreRoute = ExploreRouteImport.update({
   id: '/explore',
   path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookIdRoute = BookIdRouteImport.update({
+  id: '/book/$id',
+  path: '/book/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingIdRoute = BookingIdRouteImport.update({
+  id: '/booking/$id',
+  path: '/booking/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SpacesIdRoute = SpacesIdRouteImport.update({
@@ -31,31 +79,97 @@ const SpacesIdRoute = SpacesIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/compare': typeof CompareRoute
+  '/dashboard': typeof DashboardRoute
   '/explore': typeof ExploreRoute
+  '/favorites': typeof FavoritesRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/book/$id': typeof BookIdRoute
+  '/booking/$id': typeof BookingIdRoute
   '/spaces/$id': typeof SpacesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/compare': typeof CompareRoute
+  '/dashboard': typeof DashboardRoute
   '/explore': typeof ExploreRoute
+  '/favorites': typeof FavoritesRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/book/$id': typeof BookIdRoute
+  '/booking/$id': typeof BookingIdRoute
   '/spaces/$id': typeof SpacesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/compare': typeof CompareRoute
+  '/dashboard': typeof DashboardRoute
   '/explore': typeof ExploreRoute
+  '/favorites': typeof FavoritesRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/book/$id': typeof BookIdRoute
+  '/booking/$id': typeof BookingIdRoute
   '/spaces/$id': typeof SpacesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/explore' | '/spaces/$id'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/compare'
+    | '/dashboard'
+    | '/explore'
+    | '/favorites'
+    | '/how-it-works'
+    | '/book/$id'
+    | '/booking/$id'
+    | '/spaces/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/explore' | '/spaces/$id'
-  id: '__root__' | '/' | '/explore' | '/spaces/$id'
+  to:
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/compare'
+    | '/dashboard'
+    | '/explore'
+    | '/favorites'
+    | '/how-it-works'
+    | '/book/$id'
+    | '/booking/$id'
+    | '/spaces/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/compare'
+    | '/dashboard'
+    | '/explore'
+    | '/favorites'
+    | '/how-it-works'
+    | '/book/$id'
+    | '/booking/$id'
+    | '/spaces/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRoute
+  CompareRoute: typeof CompareRoute
+  DashboardRoute: typeof DashboardRoute
   ExploreRoute: typeof ExploreRoute
+  FavoritesRoute: typeof FavoritesRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  BookIdRoute: typeof BookIdRoute
+  BookingIdRoute: typeof BookingIdRoute
   SpacesIdRoute: typeof SpacesIdRoute
 }
 
@@ -68,11 +182,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explore': {
       id: '/explore'
       path: '/explore'
       fullPath: '/explore'
       preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book/$id': {
+      id: '/book/$id'
+      path: '/book/$id'
+      fullPath: '/book/$id'
+      preLoaderRoute: typeof BookIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/booking/$id': {
+      id: '/booking/$id'
+      path: '/booking/$id'
+      fullPath: '/booking/$id'
+      preLoaderRoute: typeof BookingIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spaces/$id': {
@@ -87,7 +257,15 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AdminRoute: AdminRoute,
+  CompareRoute: CompareRoute,
+  DashboardRoute: DashboardRoute,
   ExploreRoute: ExploreRoute,
+  FavoritesRoute: FavoritesRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  BookIdRoute: BookIdRoute,
+  BookingIdRoute: BookingIdRoute,
   SpacesIdRoute: SpacesIdRoute,
 }
 export const routeTree = rootRouteImport
