@@ -1,26 +1,24 @@
-# Zero to Hero Verified
+# DeskHop — Study & Coworking Spaces Platform
 
-## Clarification – overrides any conflicting rule above
+**Live Demo:** [deskhop-gaza.lovable.app](https://deskhop-gaza.lovable.app)
 
-Zero to Hero (Nuseirat branch) must have the status "Verified" (موثق), and booking MUST be enabled for it. For this venue only, use the Demo capacity (10 seats) and Demo operating hours (9:00 AM–5:00 PM) in the booking logic, and keep them visibly labeled "Demo".
+## Overview
+**DeskHop** is a bilingual (Arabic RTL / English LTR) web platform prototype designed to help students, freelancers, and remote workers across Gaza (Nuseirat, Deir al-Balah, Gaza City, and Khan Younis) easily find, compare, and book reliable study and coworking spaces.
 
-This project was built with [Lovable](https://lovable.dev).
+## Key Features
+- **Bilingual Interface:** Full support for both Arabic (RTL) and English (LTR).
+- **Space Discovery & Filtering:** Browse and filter 14 study and coworking venues across different areas.
+- **Comparison Tool:** Compare venues side by side to choose the most suitable workspace.
+- **Demo Booking Flow:** Interactive booking simulation (currently featuring **Zero to Hero – Nuseirat branch** as a verified demo venue with 10 seats and operating hours from 9:00 AM–5:00 PM).
+- **User Accounts & Admin Dashboard:** Basic account management and venue administration prototype.
 
-## Build with Lovable
+## Built With
+- Web prototyping via **Lovable**
+- Frontend technologies (HTML, CSS, JavaScript / React)
+- Version control & sync via **GitHub**
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/26214b89-3afc-4dca-8aa1-44a15ddc2ddf).
+## Purpose
+This project was developed to address a real-world community challenge by connecting learners and professionals with accessible workspaces, while serving as a practical portfolio project as part of my Data Science & AI studies.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+---
+*Developed by Rasha Amin Zaqout*
